@@ -14,3 +14,7 @@ if file:                                      # 파일을 올렸다면
     nums = df.select_dtypes("number")         # 숫자 열만 고르기
     st.subheader("숫자 열 평균")               # 소제목
     st.write(nums.mean())                     # 평균 보기
+    st.subheader("값 골라 보기")                    # 소제목
+    value = st.selectbox("값 선택", df[col].unique())  # 위에서 고른 열의 값 고르기
+    result = df[df[col] == value]                   # 그 값인 줄만 남기기
+    st.dataframe(result)                            # 결과 표 보기
