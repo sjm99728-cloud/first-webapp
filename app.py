@@ -21,6 +21,8 @@ if file:
     value = st.selectbox("값 선택", df[col].unique())
     result = df[df[col] == value]
     st.dataframe(result)
+        st.subheader("결측치 비율(%)")
+    st.write((df.isnull().mean() * 100).round(2))
 
     csv = result.to_csv(index=False).encode("utf-8-sig")
     st.download_button("결과 내려받기", csv, "result.csv")
