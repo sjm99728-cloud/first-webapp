@@ -11,3 +11,6 @@ if file:                                      # 파일을 올렸다면
     col = st.selectbox("열 선택", df.columns)  # 볼 열 고르기
     st.subheader(f"{col} 값별 개수")           # 차트 제목
     st.bar_chart(df[col].value_counts())      # 막대 차트
+    nums = df.select_dtypes("number")         # 숫자 열만 고르기
+    st.subheader("숫자 열 평균")               # 소제목
+    st.write(nums.mean())                     # 평균 보기
