@@ -7,7 +7,7 @@ file = st.file_uploader("CSV 올리기", "csv")   # 파일 올리는 칸
 if file:                                      # 파일을 올렸다면
     df = pd.read_csv(file)                    # CSV 읽기
     st.dataframe(df.head())                   # 앞 5줄 보기
+    st.write("전체 행 수:", len(df))           # 전체 줄 수 보기
     col = st.selectbox("열 선택", df.columns)  # 볼 열 고르기
     st.subheader(f"{col} 값별 개수")           # 차트 제목
     st.bar_chart(df[col].value_counts())      # 막대 차트
-st.write("전체 행 수:", len(df))     
