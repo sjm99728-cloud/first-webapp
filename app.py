@@ -10,3 +10,4 @@ if file:                                      # 파일을 올렸다면
     col = st.selectbox("열 선택", df.columns)  # 볼 열 고르기
     st.subheader(f"{col} 값별 개수")           # 차트 제목
     st.bar_chart(df[col].value_counts())      # 막대 차트
+st.write("전체 행 수:", len(df))     
