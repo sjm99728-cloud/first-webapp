@@ -18,3 +18,5 @@ if file:                                      # 파일을 올렸다면
     value = st.selectbox("값 선택", df[col].unique())  # 위에서 고른 열의 값 고르기
     result = df[df[col] == value]                   # 그 값인 줄만 남기기
     st.dataframe(result)                            # 결과 표 보기
+ csv = result.to_csv(index=False).encode("utf-8-sig")  # 결과를 CSV로 바꾸기 (한글 안 깨짐)
+    st.download_button("결과 내려받기", csv, "result.csv")   # 내려받기 버튼
