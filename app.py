@@ -24,3 +24,5 @@ if file:
 
     csv = result.to_csv(index=False).encode("utf-8-sig")
     st.download_button("결과 내려받기", csv, "result.csv")
+    st.subheader("결측치 확인")
+    st.write(df.isnull().sum())
