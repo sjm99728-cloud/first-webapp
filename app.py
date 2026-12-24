@@ -26,5 +26,5 @@ if file:
     st.download_button("결과 내려받기", csv, "result.csv")
     st.subheader("결측치 확인")
     st.write(df.isnull().sum())
-        st.subheader("결측치 비율(%)")
+    st.subheader("결측치 비율(%)")
     st.write((df.isnull().mean() * 100).round(2))
